@@ -45,7 +45,7 @@ npm run build
 npm audit
 ```
 
-GitHub Actions uruchamia testy, build i audyt zależności dla Node.js 20 i 22. Osobny workflow CodeQL analizuje kod TypeScript przy zmianach w `main`/PR-ach i cyklicznie.
+GitHub Actions uruchamia testy, build i audyt zależności dla Node.js 20 i 22. Analiza CodeQL korzysta z domyślnej konfiguracji code scanning w ustawieniach repozytorium.
 
 ## Materiały szkoleniowe
 
@@ -54,7 +54,6 @@ GitHub Actions uruchamia testy, build i audyt zależności dla Node.js 20 i 22. 
 - [Brief ćwiczenia](docs/exercise-brief.md) — wymaganie do przepływu end-to-end.
 - [Checklista bezpieczeństwa i review](docs/safety-and-review.md) — zasady bezpiecznej pracy i oceny zmian.
 - [.github/copilot-instructions.md](.github/copilot-instructions.md) — wskazówki repozytorium dla Copilota.
-- [Workflow CodeQL](.github/workflows/codeql.yml) — automatyczna analiza statyczna kodu.
 
 ## Ograniczenia demonstracyjnej aplikacji
 
