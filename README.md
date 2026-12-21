@@ -1,16 +1,14 @@
-# GitHub Copilot training: Tasks API
+# GitHub Copilot workshop: Tasks API
 
-A small TypeScript and Express API used as a hands-on repository for GitHub Copilot training. It keeps tasks in memory, so all data is reset when the server restarts.
+A small, testable TypeScript API for practicing GitHub Copilot workflows. The app is a task tracker with validation, filtering, pagination, summaries, and an in-memory repository. Data resets when the server restarts; persistence is a workshop extension.
 
-## Requirements
+## Requirements and setup
 
 - Node.js 20 or newer
 - npm
 
-## Run locally
-
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -20,11 +18,43 @@ The API listens on `http://localhost:3000`. Set `PORT` to use a different port.
 
 | Method | Path | Description |
 | --- | --- | --- |
-| `GET` | `/api/tasks` | List tasks |
+| `GET` | `/health` | Health check |
+| `GET` | `/api/tasks` | List, filter, sort, and paginate tasks |
+| `GET` | `/api/tasks/summary` | Counts by status and priority, plus overdue count |
 | `GET` | `/api/tasks/:id` | Get a task |
-| `POST` | `/api/tasks` | Create a task with `{ "title": "..." }` |
-| `PATCH` | `/api/tasks/:id` | Update `title` and/or `completed` |
+| `POST` | `/api/tasks` | Create a task |
+| `PATCH` | `/api/tasks/:id` | Update one or more task fields |
 | `DELETE` | `/api/tasks/:id` | Delete a task |
+
+Create a task:
+
+```bash
+curl -X POST http://localhost:3000/api/tasks \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Prepare workshop","priority":"high","tags":["training"]}'
+```
+
+List query parameters:
+
+- `status`: `todo`, `in_progress`, or `done`
+- `priority`: `low`, `medium`, or `high`
+- `q`: case-insensitive search in title and description
+- `tag`: exact tag match (case-insensitive)
+- `page` (default `1`) and `pageSize` (default `20`, maximum `100`)
+- `sortBy`: `createdAt`, `dueDate`, `priority`, or `title`
+- `sortOrder`: `asc` or `desc` (default `desc`)
+
+List responses contain `items`, `total`, `page`, `pageSize`, and `totalPages`. Invalid input returns HTTP 400 with an `error` and field-level `details`; missing tasks return HTTP 404.
+
+## Project structure
+
+- `src/app.ts`: HTTP routes and request validation
+- `src/task.ts`: task types and list options
+- `src/task-service.ts`: filtering, sorting, pagination, and summaries
+- `src/task-repository.ts`: repository contract and in-memory implementation
+- `tests/app.test.ts`: API behavior and validation tests
+- `.github/copilot-instructions.md`: repository-specific guidance for Copilot
+- `docs/workshop.md`: workshop agenda, prompts, and extension tasks
 
 ## Verify
 
@@ -33,11 +63,8 @@ npm test
 npm run build
 ```
 
-## Suggested Copilot exercises
+GitHub Actions runs both checks on Node.js 20 and 22 for every push and pull request.
 
-1. Ask Copilot to add filtering by completion status to `GET /api/tasks`, then request tests for both filter values.
-2. Use Copilot Chat to explain how request validation and error responses work. Ask it to identify an edge case before proposing a change.
-3. Add a task due date. Ask Copilot to update the type, validation, API behavior, and tests together.
-4. Ask Copilot to review your change for missing tests and inconsistent API behavior.
+## Workshop
 
-Repository-specific guidance for Copilot is in `.github/copilot-instructions.md`. Exercises are intentionally left as participant work.
+Start with [the workshop guide](docs/workshop.md). It uses the project to practice repository exploration, test-first feature work, multi-file changes, agent planning, and code review.
