@@ -1,70 +1,61 @@
-# GitHub Copilot workshop: Tasks API
+# Warsztat GitHub Copilot: Tasks API
 
-A small, testable TypeScript API for practicing GitHub Copilot workflows. The app is a task tracker with validation, filtering, pagination, summaries, and an in-memory repository. Data resets when the server restarts; persistence is a workshop extension.
+Bezpieczne repozytorium treningowe do ćwiczenia pracy z GitHub Copilot: od analizy wymagania i planowania, przez implementację i testy, po PR oraz przegląd ryzyka. Aplikacja to API do zarządzania zadaniami napisana w TypeScript. Dane są syntetyczne i przechowywane w pamięci procesu.
 
-## Requirements and setup
+## Wymagania i uruchomienie
 
-- Node.js 20 or newer
+- Node.js 20 lub nowszy
 - npm
+- Zatwierdzona przez organizację licencja Copilot i skonfigurowane IDE do ćwiczeń Copilot
 
 ```bash
 npm ci
 npm run dev
 ```
 
-The API listens on `http://localhost:3000`. Set `PORT` to use a different port.
+API działa pod `http://localhost:3000`. Port można zmienić przez zmienną `PORT`. Przykładową konfigurację pokazuje `.env.example`; nie umieszczaj sekretów w repozytorium.
 
 ## API
 
-| Method | Path | Description |
+| Metoda | Ścieżka | Opis |
 | --- | --- | --- |
-| `GET` | `/health` | Health check |
-| `GET` | `/api/tasks` | List, filter, sort, and paginate tasks |
-| `GET` | `/api/tasks/summary` | Counts by status and priority, plus overdue count |
-| `GET` | `/api/tasks/:id` | Get a task |
-| `POST` | `/api/tasks` | Create a task |
-| `PATCH` | `/api/tasks/:id` | Update one or more task fields |
-| `DELETE` | `/api/tasks/:id` | Delete a task |
+| `GET` | `/health` | Kontrola działania |
+| `GET` | `/api/tasks` | Lista z filtrowaniem, sortowaniem i paginacją |
+| `GET` | `/api/tasks/summary` | Liczby zadań według statusu i priorytetu oraz zaległe zadania |
+| `GET` | `/api/tasks/:id` | Pobranie zadania |
+| `POST` | `/api/tasks` | Utworzenie zadania |
+| `PATCH` | `/api/tasks/:id` | Aktualizacja pól zadania |
+| `DELETE` | `/api/tasks/:id` | Usunięcie zadania |
 
-Create a task:
+Przykład:
 
 ```bash
 curl -X POST http://localhost:3000/api/tasks \
   -H 'Content-Type: application/json' \
-  -d '{"title":"Prepare workshop","priority":"high","tags":["training"]}'
+  -d '{"title":"Przygotować warsztat","priority":"high","tags":["training"]}'
 ```
 
-List query parameters:
+Lista obsługuje parametry `status` (`todo`, `in_progress`, `done`), `priority` (`low`, `medium`, `high`), `q` (wyszukiwanie w tytule i opisie), `tag`, `page`, `pageSize` (maks. 100), `sortBy` (`createdAt`, `dueDate`, `priority`, `title`) i `sortOrder` (`asc`, `desc`). Niepoprawne dane zwracają HTTP 400 z opisem błędów pól; brak zadania zwraca HTTP 404.
 
-- `status`: `todo`, `in_progress`, or `done`
-- `priority`: `low`, `medium`, or `high`
-- `q`: case-insensitive search in title and description
-- `tag`: exact tag match (case-insensitive)
-- `page` (default `1`) and `pageSize` (default `20`, maximum `100`)
-- `sortBy`: `createdAt`, `dueDate`, `priority`, or `title`
-- `sortOrder`: `asc` or `desc` (default `desc`)
-
-List responses contain `items`, `total`, `page`, `pageSize`, and `totalPages`. Invalid input returns HTTP 400 with an `error` and field-level `details`; missing tasks return HTTP 404.
-
-## Project structure
-
-- `src/app.ts`: HTTP routes and request validation
-- `src/task.ts`: task types and list options
-- `src/task-service.ts`: filtering, sorting, pagination, and summaries
-- `src/task-repository.ts`: repository contract and in-memory implementation
-- `tests/app.test.ts`: API behavior and validation tests
-- `.github/copilot-instructions.md`: repository-specific guidance for Copilot
-- `docs/workshop.md`: workshop agenda, prompts, and extension tasks
-
-## Verify
+## Weryfikacja
 
 ```bash
 npm test
 npm run build
+npm audit
 ```
 
-GitHub Actions runs both checks on Node.js 20 and 22 for every push and pull request.
+GitHub Actions uruchamia testy, build i audyt zależności dla Node.js 20 i 22. Osobny workflow CodeQL analizuje kod TypeScript przy zmianach w `main`/PR-ach i cyklicznie.
 
-## Workshop
+## Materiały szkoleniowe
 
-Start with [the workshop guide](docs/workshop.md). It uses the project to practice repository exploration, test-first feature work, multi-file changes, agent planning, and code review.
+- [Agenda](AGENDA.md) — zakres szkolenia.
+- [Przewodnik i harmonogram warsztatu](docs/workshop.md) — proponowany dzień szkoleniowy, ćwiczenia i rezultat.
+- [Brief ćwiczenia](docs/exercise-brief.md) — wymaganie do przepływu end-to-end.
+- [Checklista bezpieczeństwa i review](docs/safety-and-review.md) — zasady bezpiecznej pracy i oceny zmian.
+- [.github/copilot-instructions.md](.github/copilot-instructions.md) — wskazówki repozytorium dla Copilota.
+- [Workflow CodeQL](.github/workflows/codeql.yml) — automatyczna analiza statyczna kodu.
+
+## Ograniczenia demonstracyjnej aplikacji
+
+Repozytorium jest przeznaczone do nauki, nie do wdrożenia produkcyjnego. Zadania są przechowywane w pamięci i znikają po restarcie; autoryzacja i trwały magazyn danych są celowymi rozszerzeniami ćwiczeń.
