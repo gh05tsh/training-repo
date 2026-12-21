@@ -10,7 +10,7 @@ Szkolenie jest przeznaczone dla deweloperów, tech leadów i osób prowadzących
 
 | Moduł | Czas | Praktyka | Zakres i rezultat |
 | --- | ---: | ---: | --- |
-| 4.1. Start i orientacja w narzędziu | 30 min | 15 min | Sprawdzenie IDE, dostępnych funkcji i polityk. Uczestnicy porównują uzupełnianie kodu, chat, edycję wielu plików, tryb agenta i code review oraz dobierają tryb do ryzyka zadania. |
+| 4.1. Start i orientacja w narzędziu | 30 min | 15 min | Sprawdzenie VS Code lub Visual Studio, dostępnych funkcji i polityk. Uczestnicy porównują uzupełnianie kodu, chat, edycję wielu plików, tryb agenta i code review oraz dobierają tryb do ryzyka zadania. |
 | 4.2. Wymaganie i kontekst repozytorium | 45 min | 35 min | Praca z [briefem ćwiczenia](exercise-brief.md): kryteria akceptacji, pytania uzupełniające, plan zmian i prompt uwzględniający standardy repozytorium. |
 | 4.3. Implementacja, refaktoryzacja i dokumentacja | 90 min | 75 min | Implementacja funkcji w TypeScript, wyjaśnienie istniejącego kodu, mała refaktoryzacja i aktualizacja dokumentacji. Autor weryfikuje każdą zmianę. |
 | 4.4. Testy i debugowanie | 75 min | 60 min | Projektowanie testów pozytywnych, negatywnych i granicznych. Debugowanie kontrolowanego błędu na podstawie stack trace i rzeczywistych wyników testów. |
@@ -47,6 +47,8 @@ Przykładowy prompt planistyczny:
 - Poproś o testy dla błędnego statusu, niepoprawnej daty, pustego tytułu, pustej strony wyników i aktualizacji nieistniejącego zadania.
 - Odczytaj rzeczywisty wynik testu lub stack trace i poproś o hipotezy przyczyny, rozdzielając je od potwierdzonych faktów.
 - Nie akceptuj poprawki, dopóki test odtwarzający błąd nie przejdzie.
+
+Ćwiczenie z kontrolowanym błędem wykonuj na osobnej, tymczasowej gałęzi. Prowadzący wprowadza regresję w filtrowaniu tagów, usuwając normalizację wielkości liter parametru `tag`, i uruchamia `npm test`; test z parametrem `tag=TRAINING` powinien zawieść. Uczestnicy analizują rzeczywisty błąd, proszą Copilota o hipotezy i potwierdzają przyczynę w teście oraz kodzie przed poprawką.
 
 ### Bezpieczeństwo i governance
 
